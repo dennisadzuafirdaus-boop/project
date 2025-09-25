@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Style.css">
+    <title>MyWebsite</title>
+</head>
+<style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family : 'Poppins', sans-serif;
+    }
+    .body {
+        background: url(gambar/Black.jpg);
+        color: #fff;
+    }
+
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 20px 10px;
+      background-color: transparent;
+      display: flex;
+      justify-content: space-between;
+      z-index: 100;
+    }
+
+    .Logo {
+      font-size: 25px;
+      color:aqua;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .navbar a {
+      font-size: 18px;
+      color: aqua;
+      text-decoration: none;
+      font-weight: 500;
+      margin-right: 35px ;
+      transition: .2s;
+    }
+
+    /* Container utama supaya semua konten center */
+    .content {
+      display: flex;
+      justify-content: center;   /* horizontal center */
+      align-items: center;       /* vertical center */
+      min-height: 100vh;         /* penuh layar */
+      flex-direction: column;
+      padding-top: 80px;         /* beri jarak dari header */
+      padding-bottom: 80px;      /* beri jarak untuk footer */
+    }
+
+    .wrapper {
+      display: flex;
+      gap: 30px;              
+      align-items: flex-start;
+    }
+
+   /* Styling form */
+#formdata {
+  border: none;
+  padding: 25px;
+  border-radius: 12px;
+  width: 300px;
+  background: rgba(255, 255, 255, 0.9);  /* putih semi transparan */
+  color: #222;
+  font-family: 'Poppins', sans-serif;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+#formdata h2 {
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 22px;
+  color: teal;
+}
+
+#formdata p {
+  margin: 10px 0 5px;
+  font-weight: 500;
+}
+
+/* Styling input dan textarea */
+#formdata input[type="text"],
+#formdata input[type="date"],
+#formdata textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  background: #f9f9f9;
+}
+
+#formdata input[type="text"]:focus,
+#formdata input[type="date"]:focus,
+#formdata textarea:focus {
+  border-color: teal;
+  background: #fff;
+  box-shadow: 0 0 8px rgba(0, 128, 128, 0.4);
+}
+
+/* Radio button lebih rapi */
+#formdata input[type="radio"] {
+  margin-right: 5px;
+}
+
+#formdata button[type="submit"] {
+  width: 100%;                 
+  padding: 12px 20px;          
+  background: linear-gradient(90deg, teal, aqua);
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 15px;
+  box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+}
+
+#formdata button[type="submit"]:hover {
+  background: linear-gradient(90deg, aqua, teal);
+  transform: translateY(-2px) scale(1.03);  
+  box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+}
+
+   /* Styling tabel */
+#tabeldata {
+  border-collapse: collapse;
+  min-width: 700px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #222;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Header tabel */
+#tabeldata th {
+  background: linear-gradient(90deg, teal, aqua);
+  color: #fff;
+  padding: 12px;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Isi tabel */
+#tabeldata td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  font-size: 15px;
+}
+
+/* Warna baris selang-seling */
+#tabeldata tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+/* Hover effect baris */
+#tabeldata tr:hover {
+  background: rgba(0, 128, 128, 0.1);
+  transition: 0.3s;
+}
+
+/* Tombol delete */
+#tabeldata button {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 6px;
+  background: crimson;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#tabeldata button:hover {
+  background: darkred;
+  transform: scale(1.1);
+}
+
+
+    footer {
+      background: #222;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+    }
+</style>
+</head>
+<body class="body">
+    <section>
+      <header class="header">
+          <a href="#" class="Logo"> Logo</a>
+          <nav class="navbar">
+              <a href="#">Home</a>
+              <a href="#"> My Profile</a>
+              <a href="#"> Portofolio</a>
+              <a href="#"> Massage Us</a>
+          </nav>
+      </header>
+    </section>
+
+    <!-- Content tengah -->
+    <div class="content">
+      <div class="wrapper">
+        <!-- Form -->
+        <form action="#" id="formdata">
+            <h2>Form Belajar</h2>
+            <p>Ini adalah website latihan pertama</p>
+            <p>Nama : <input type="text" id="nama" placeholder="Nama"></p>
+            <p>Tanggal Lahir : <input type="date" id="tanggal"></p>
+            <p>Jenis Kelamin :</p>
+            <input type="radio" name="jk" value="Laki-laki" checked> Laki-laki
+            <input type="radio" name="jk" value="Perempuan"> Perempuan
+            <p>Pesan :</p>
+            <textarea id="pesan" cols="20" rows="5"></textarea><br><br>
+            <button type="submit">Submit</button>
+        </form>
+
+        <!-- Tabel -->
+        <table id="tabeldata">
+            <tr>
+                <th>Nama</th>
+                <th>Tanggal Lahir</th>
+                <th>Jenis Kelamin</th>
+                <th>Pesan</th>
+                <th>Profil</th>
+                <th>Delete</th>
+            </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Website Latihan Pertama | Dibuat dengan ❤</p>
+    </footer>
+
+<script>
+  document.getElementById("formdata").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let nama = document.getElementById("nama").value;
+      let tanggal = document.getElementById("tanggal").value;
+      let pesan = document.getElementById("pesan").value;
+      let jk = document.querySelector('input[name="jk"]:checked').value;
+
+      let tabel = document.getElementById("tabeldata");
+      let row = tabel.insertRow();
+      row.insertCell(0).innerText = nama;
+      row.insertCell(1).innerText = tanggal;
+      row.insertCell(2).innerText = jk;
+      row.insertCell(3).innerText = pesan;
+
+      // kolom profil
+      let cellProfile = row.insertCell(4);
+      let link = document.createElement("a");
+      link.href = "#";
+      link.innerText = "Klik Disini";
+      cellProfile.appendChild(link);
+
+      // kolom delete
+      let cellDelete = row.insertCell(5);
+      let btn = document.createElement("button");
+      btn.innerText = "🗑️";
+      btn.onclick = function() {
+          tabel.deleteRow(row.rowIndex);
+      };
+      cellDelete.appendChild(btn);
+
+      document.getElementById("formdata").reset();
+  });
+</script>
+
+
+
+</body>
+</html>
